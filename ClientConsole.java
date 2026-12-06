@@ -76,7 +76,7 @@ public class ClientConsole implements ChatIF
       while (true) 
       {
         message = fromConsole.readLine();
-        if ("send" == message){
+        if ("send".equals(message)){
           System.out.print("Enter your last name: ");
           String lastName = fromConsole.readLine();
 
