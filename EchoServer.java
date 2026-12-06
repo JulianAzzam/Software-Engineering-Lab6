@@ -45,12 +45,17 @@ public class EchoServer extends AbstractServer
    * @param msg The message received from the client.
    * @param client The connection from which the message originated.
    */
-  public void handleMessageFromClient
-    (Object msg, ConnectionToClient client)
-  {
-	    System.out.println("Message received: " + msg + " from " + client);
-	    this.sendToAllClients(msg + "to you");
-	  }
+  public void handleMessageFromClient(Object msg, ConnectionToClient client) {
+    if (msg instanceof String && ((String) msg).startsWith("DETAILS|")) {
+      String[] details = ((String) msg).split("\\|");
+      System.out.println("Last name: " + details[1]);
+      System.out.println("ID: " + details[2]);
+      System.out.println("Address: " + details[3]);
+    } else {
+      System.out.println("Message received: " + msg);
+      sendToAllClients(msg);
+    }
+  }
 
     
   /**
