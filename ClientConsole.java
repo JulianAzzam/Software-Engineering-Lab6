@@ -1,5 +1,5 @@
 package org.openjfx.demo2;// This file contains material supporting section 3.7 of the textbook:
-// "Object Oriented Software Engineering" and is issued under the open-source
+// "Object-Oriented Software Engineering" and is issued under the open-source
 // license found at www.lloseng.com 
 
 import client.ChatClient;
@@ -76,6 +76,18 @@ public class ClientConsole implements ChatIF
       while (true) 
       {
         message = fromConsole.readLine();
+        if ("send" == message){
+          System.out.print("Enter your last name: ");
+          String lastName = fromConsole.readLine();
+
+          System.out.print("Enter your ID number: ");
+          String id = fromConsole.readLine();
+
+          System.out.print("Enter your address: ");
+          String address = fromConsole.readLine();
+
+          message = "Last name: " + lastName + "| ID: " + id + "| Address: " + address;
+        }
         client.handleMessageFromClientUI(message);
       }
     } 
