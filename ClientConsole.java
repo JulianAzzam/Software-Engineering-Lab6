@@ -86,7 +86,7 @@ public class ClientConsole implements ChatIF
           System.out.print("Enter your address: ");
           String address = fromConsole.readLine();
 
-          message = "Last name: " + lastName + "| ID: " + id + "| Address: " + address;
+          message = "DETAILS|" + lastName + "|" + id + "|" + address;
         }
         client.handleMessageFromClientUI(message);
       }
